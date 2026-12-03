@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. Light = "Daylight" (warm cream, emerald, pill buttons).
+  Dark = "The Hall" (ink, bright emerald, square corners).
+  Type is identical in both themes: Newsreader for headings and figures, Figtree for everything else, one size scale.
+  Components use only the semantic utilities below (bg-paper, text-muted, border-line, ...), never raw colours.
+*/
+:root {
+  --paper: #FBF8F2; --sheet: #FFFFFF;
+  --ink: #14171F; --on-ink: #FFFFFF; --ink-2: #3A404C; --muted: #5B6270;
+  --line: #E2DACB; --line-strong: #9A917F;
+  --cta: #087A5C; --on-cta: #FFFFFF; --cta-hover: #066149;
+  --live: #087A5C; --on-live: #FFFFFF;
+  --warn-bg: #FBEFD2; --warn-fg: #7A5200;
+  --leaf: #1D7349; --leaf-soft: #DDF1E9;
+  --brick: #B23A1F; --brick-soft: #F8E3DC;
+  --on-sem: #FFFFFF;
+  --art-bg: #EAE3D4; --art-fg: #14171F; --deep: #14171F; --glow: #FFE7C2;
+  --shadow: rgba(20, 23, 31, .2);
+  --display: var(--font-newsreader), Georgia, serif;
+  --r-s: 4px; --r-m: 10px; --r-btn: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --nav-weight: 600; /* thin nav text reads weak on dark */
+    --paper: #14171F; --sheet: #1C212C;
+    --ink: #F4F5F8; --on-ink: #14171F; --ink-2: #C9CEDA; --muted: #A5ABBA;
+    --line: #2C3342; --line-strong: #6B7589;
+    --cta: #3DDC97; --on-cta: #04281A; --cta-hover: #6BE8B3;
+    --live: #3DDC97; --on-live: #04281A;
+    --warn-bg: #3A3320; --warn-fg: #E8C987;
+    --leaf: #7FD1A6; --leaf-soft: #12352A;
+    --brick: #F08A73; --brick-soft: #3C1E1A;
+    --on-sem: #14171F;
+    --art-bg: #1E2430; --art-fg: #3DDC97; --deep: #0F1219; --glow: #2B3447;
+    --shadow: rgba(0, 0, 0, .55);
+    --r-s: 2px; --r-m: 4px; --r-btn: 2px;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --nav-weight: 600;
+  --paper: #14171F; --sheet: #1C212C;
+  --ink: #F4F5F8; --on-ink: #14171F; --ink-2: #C9CEDA; --muted: #A5ABBA;
+  --line: #2C3342; --line-strong: #6B7589;
+  --cta: #3DDC97; --on-cta: #04281A; --cta-hover: #6BE8B3;
+  --live: #3DDC97; --on-live: #04281A;
+  --warn-bg: #3A3320; --warn-fg: #E8C987;
+  --leaf: #7FD1A6; --leaf-soft: #12352A;
+  --brick: #F08A73; --brick-soft: #3C1E1A;
+  --on-sem: #14171F;
+  --art-bg: #1E2430; --art-fg: #3DDC97; --deep: #0F1219; --glow: #2B3447;
+  --shadow: rgba(0, 0, 0, .55);
+  --r-s: 2px; --r-m: 4px; --r-btn: 2px;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-cta: var(--cta);
+  --color-on-cta: var(--on-cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-live: var(--live);
+  --color-on-live: var(--on-live);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-fg: var(--warn-fg);
+  --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-brick: var(--brick);
+  --color-brick-soft: var(--brick-soft);
+  --color-on-sem: var(--on-sem);
+  --color-art-bg: var(--art-bg);
+  --color-art-fg: var(--art-fg);
+  --color-deep: var(--deep);
+
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--display);
+
+  --radius-s: var(--r-s);
+  --radius-m: var(--r-m);
+  --radius-btn: var(--r-btn);
+
+  /* type scale, ratio 1.25 */
+  --text-xs: 0.8rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-4xl: 3.052rem;
+
+  --shadow-pop: 0 24px 64px var(--shadow);
+}
+
+@media (pointer: coarse) { input, select, textarea { font-size: max(16px, 1em); } } /* iPhones zoom the whole page when a smaller field is tapped */
+/* Keeps a focused or scrolled-to element clear of the 64px sticky header and the phone bid bar (WCAG 2.4.11). */
+html { -webkit-text-size-adjust: 100%; scroll-padding-block: 5rem 5rem; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  @media (max-width: 1023px) { font-size: 14px; } /* CarWale's phone body size; inputs keep 16 px so phones do not zoom */
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  overflow-x: hidden;
+}
+/*
+  Type roles (sizes come from the scale in @theme; never use a size outside it):
+    page title          h1            text-3xl   Newsreader 500
+    feature title       h2            text-2xl   (lot feature card on the home page)
+    item title          h2            text-xl    (lot card, applicant name)
+    section title       h2            text-lg    (Panel, modal, empty state)
+    figures             font-display  text-xl to text-4xl, by importance
+    body                              text-base  Figtree 400
+    label / table / UI                text-sm    Figtree 400 to 600
+    caption / hint                    text-xs    Figtree 400
+*/
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.9em; }
+a { text-underline-offset: 3px; }
+/* in the base layer, so utilities win: a heading can take another face (font-sans), a control with its own rounded focus can use outline-none */
+@layer base {
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  /* while a popup (filters, sheets, menu) is open the page behind it stays still and shows no scrollbar */
+  html:has(dialog[open]) { overflow: hidden; }
+}
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@keyframes pulse-dot { 50% { opacity: 0.3; } }
+@keyframes bump { from { color: var(--live); } }
+@keyframes toast-in { from { transform: translateY(12px); opacity: 0; } }
+@keyframes climb { to { stroke-dashoffset: 0; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes rise { from { transform: translateY(10px); opacity: 0; } }
+
+/* Login page background: towers rise like bids, a price line draws across their tops, bid chips drift up. */
+.scene { position: fixed; inset: auto 0 0 0; height: min(52vh, 460px); z-index: 0; pointer-events: none; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 38%); mask-image: linear-gradient(180deg, transparent 0, #000 38%); }
+.scene .towers { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; gap: clamp(6px, 1.2vw, 16px); }
+.scene .tw { flex: 0 1 clamp(34px, 6vw, 84px); transform-origin: bottom; animation: grow 1.1s cubic-bezier(.2, .8, .2, 1) backwards; background: color-mix(in srgb, var(--art-fg) 13%, transparent); border: 1px solid color-mix(in srgb, var(--art-fg) 28%, transparent); border-bottom: 0; border-radius: 3px 3px 0 0; position: relative; overflow: hidden; }
+.scene .tw.hi { background: color-mix(in srgb, var(--art-fg) 22%, transparent); }
+.scene .tw::before { content: ""; position: absolute; inset: 8px 6px 0; background: radial-gradient(circle, color-mix(in srgb, var(--art-fg) 55%, transparent) 1.2px, transparent 1.6px) 0 0 / 10px 14px; opacity: .55; animation: twinkle 4.5s ease-in-out infinite alternate; animation-delay: var(--d); }
+.scene .line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.scene .line path { fill: none; stroke: var(--live); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 3.2s .9s ease-out forwards; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--live) 60%, transparent)); }
+.scene .bid { position: absolute; bottom: 20%; background: var(--sheet); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px var(--shadow); opacity: 0; white-space: nowrap; animation: bid-float 9s ease-in-out infinite; animation-delay: var(--d); }
+.scene .bid b { color: var(--live); font-weight: 700; }
+@keyframes grow { from { transform: scaleY(0); opacity: 0; } }
+@keyframes twinkle { from { opacity: .25; } to { opacity: .7; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes bid-float { 0% { opacity: 0; transform: translateY(26px); } 12%, 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-120px); } }
+@media (max-width: 640px) { .scene .bid:nth-of-type(n+4) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .scene .line path { stroke-dashoffset: 0; } .scene .bid { display: none; } }
+
+/* Two-handle price slider in the filters popup: only the thumbs take pointer events, so both inputs can sit on one track. */
+
+/* Pill dropdowns (class pill-select): in browsers with customizable selects the open list is rounded like the pill, with a rounded highlight.
+   Other browsers keep their own list. */
+@supports (appearance: base-select) {
+  select.pill-select { display: flex; align-items: center; }
+  select.pill-select { appearance: base-select; }
+  select.pill-select::picker-icon { display: none; }
+  select.pill-select::picker(select) { appearance: base-select; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--sheet); padding: 6px; margin-top: 6px; box-shadow: 0 12px 30px var(--shadow); }
+  select.pill-select option { border-radius: 12px; padding: 10px 14px; font-weight: 500; color: var(--ink); }
+  select.pill-select option:hover { background: var(--leaf-soft); }
+  select.pill-select option:checked { background: var(--cta); color: var(--on-cta); }
+  select.pill-select option::checkmark { display: none; }
+}

@@ -1,0 +1,10 @@
+.claude/
+node_modules/
+.next*/
+test-results/
+.env*
+.data/
+.pglite/
+.vercel
+*.log
+docs/imports/
